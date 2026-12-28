@@ -1,6 +1,6 @@
 @font-face{font-family:"Noto Sans";src:url(schrift/NotoSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Sans";src:url(schrift/NotoSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:light;--gold:#f2b705;--creme:#fff8e6;--tinte:#1a1a1a;--grau:#55524a;--linie:#ddd3b8;--rand:max(5vw,16px)}
+:root{color-scheme:light;--gold:#f2b705;--hell:#fff6dc;--hell2:#ffedbd;--kante:#f3dc9c;--braun:#4a3600;--creme:#fff8e6;--tinte:#1a1a1a;--grau:#55524a;--linie:#ddd3b8;--rand:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -23,8 +23,8 @@ p{margin:.6em 0 0;max-width:66ch}
 .held{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;padding:clamp(28px,5vw,72px) var(--rand);background:var(--gold);border-top:8px solid var(--tinte);overflow:hidden}
 .held p{font-size:18px}
 .tueren{display:flex;flex-wrap:wrap;gap:10px}
-.tueren a,.knopf{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--tinte);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-radius:6px}
-.tueren a:hover,.knopf:hover{background:#40392a}
+.tueren a,.knopf{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--hell);color:var(--braun);border:1px solid var(--kante);font-weight:700;font-size:15px;text-decoration:none;border-radius:6px}
+.tueren a:hover,.knopf:hover{background:var(--hell2)}
 .faecher{display:flex;justify-content:center;padding:12px 0}
 .faecher img{width:38%;border-radius:4px;box-shadow:0 10px 24px #0005}
 .faecher img:nth-child(1){transform:translate(18%,6%) rotate(-7deg)}
@@ -60,14 +60,18 @@ summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:15px}
 .buch ul{margin:0;padding-left:20px;font-size:15px}
 .suche{margin-top:24px;display:grid;gap:14px;max-width:900px}
 .suche>label{font-weight:700;margin-bottom:-8px}
-.suche input[type=search],.suche select{width:100%;min-height:48px;padding:8px 14px;font:inherit;color:inherit;background:#fff;border:2px solid var(--tinte);border-radius:6px}
+.suche input[type=search]{width:100%;min-height:48px;padding:8px 14px;font:inherit;color:inherit;background:#fff;border:1px solid var(--kante);border-radius:6px}
 .klassen{display:flex;flex-wrap:wrap;gap:8px}
-.klassen button{min-height:44px;padding:6px 14px;font:inherit;font-size:15px;color:inherit;background:transparent;border:2px solid var(--tinte);border-radius:6px;cursor:pointer}
-.klassen button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.klassen button,.wahl summary,#zurueck{min-height:44px;padding:8px 14px;font:inherit;font-size:15px;color:var(--braun);background:var(--hell);border:1px solid var(--kante);border-radius:6px;cursor:pointer}
+.klassen button:hover,.wahl summary:hover,#zurueck:hover{background:var(--hell2)}
+.klassen button[aria-pressed=true]{background:#fff;font-weight:700;border-color:var(--braun);box-shadow:inset 0 0 0 1px var(--braun)}
+.klassen button[aria-pressed=true]::before{content:"✓ "}
+.wahl{position:relative}.wahl summary{min-width:230px;font-weight:400}
+.wahl fieldset{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:max-content;max-width:calc(100vw - 2*var(--rand));margin:0;padding:8px 18px 10px;background:#fff;border:1px solid var(--kante);border-radius:6px;box-shadow:0 8px 24px #0003}
+.wahl legend{float:left;width:100%;padding:6px 0;font-size:14px;color:var(--grau)}.wahl .haken{clear:both}
+.ergebnis{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;min-height:44px;margin:0;font-weight:700}
 .reihe2{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.reihe2 select{width:auto;max-width:100%}
-.haken{display:flex;align-items:center;gap:8px;min-height:44px}.haken input{width:20px;height:20px;accent-color:var(--tinte)}
-#zahl{margin:0;font-weight:700}
+.haken{display:flex;align-items:center;gap:8px;min-height:44px}.haken input{width:20px;height:20px;accent-color:#a87900}
 .art{padding:clamp(28px,4vw,48px) var(--rand);border-bottom:1px solid var(--linie)}
 .art ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 32px}
 .material{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start}
